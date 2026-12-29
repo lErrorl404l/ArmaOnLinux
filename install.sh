@@ -2,7 +2,7 @@
 # Install Arma3Helper into a user bin directory (default: ~/.local/bin).
 #
 # Usage:
-#   curl -fsSL https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/install.sh | sh
 #   ./install.sh --dir ~/bin
 #   ./install.sh --system           # install to /usr/local/bin (needs root)
 #   ./install.sh --ref v2.6.1       # install a specific tag
@@ -13,7 +13,7 @@
 
 set -eu
 
-REPO="TAG-UK/12ABG-AOL"
+REPO="lErrorl404l/ArmaOnLinux"
 ASSET="Arma3Helper.sh"
 COMMAND="Arma3Helper"
 REF="main"

@@ -2,7 +2,7 @@
 title: "Arma 3 on Linux"
 subtitle: "A Full Installation and Configuration Guide – Including ACRE2 and TFAR"
 author:
-  - name: "TAG UK Development Team"
+  - name: "lErrorl404l Development Team"
 lang: en-GB
 subject: "This guide explains how to install and configure Arma 3 on a Linux operating system, covering the full process from first-time setup to advanced radio communication using ACRE2 and TFAR."
 date: 2026-08-29
@@ -421,7 +421,7 @@ so you run it as `Arma3Helper` from any directory. The installer sets the
 file mode, so you do not run `chmod`:
 
 ``` bash
-curl -fsSL https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/install.sh | sh
 ```
 
 Re-run the same command to update. If the installer reports that
@@ -1140,7 +1140,7 @@ If this troubleshooting chapter does not resolve your problem, gather diagnostic
 Copy the output of both commands and include it when asking for help. This information allows others to diagnose the problem quickly.
 
 ::: {.callout-warning}
-Do **not** open a GitHub issue before asking on the Discord. Most problems are configuration issues that the community can resolve rapidly. GitHub issues are reserved for confirmed bugs. Note, this discord is not run by the script author but by volunteers from the community. Be patient and respectful when asking for help, this also is not related to TAG UK in any way.
+Do **not** open a GitHub issue before asking on the Discord. Most problems are configuration issues that the community can resolve rapidly. GitHub issues are reserved for confirmed bugs. Note, this discord is not run by the script author but by volunteers from the community. Be patient and respectful when asking for help, this also is not related to lErrorl404l in any way.
 :::
 
 [Discord: https://discord.gg/p28Ra36](https://discord.gg/p28Ra36)
@@ -1272,7 +1272,7 @@ Enable it by adding `MANGOHUD=1 %command%` to the Steam launch options.
 ``` bash
 # 1. Download the script
 curl -o ~/Arma3Helper.sh \
-https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/Arma3Helper.sh
+https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/Arma3Helper.sh
 chmod +x ~/Arma3Helper.sh
 
 # 2. Create the config file (auto-detection works out of the box)
@@ -1362,7 +1362,7 @@ chmod +x ~/Arma3Helper.sh
 \thispagestyle{empty}
 \begin{center}
     \vspace*{\fill}
-    \textbf{TAG UK Development Team} \\
+    \textbf{lErrorl404l Development Team} \\
     \vspace{0.3cm}
     This documentation is based on the original guide by Ingo Reitz (ninelore). \\
     \vspace{0.3cm}

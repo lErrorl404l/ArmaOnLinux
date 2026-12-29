@@ -4,7 +4,7 @@
 #
 # Arma3Helper.sh – Helper script for running Arma 3 with ACRE2 or TFAR on Linux
 #
-# Copyright (C) 2026 TAG UK
+# Copyright (C) 2026 lErrorl404l
 #
 # Original Author:  Ingo Reitz <9l@9lo.re>
 # Contributing:     famfo <famfo@famfo.xyz>
@@ -162,7 +162,7 @@ _check_for_update() {
     # Use a short timeout so offline/airgapped use does not stall commands.
     local remote_ver
     remote_ver=$(curl -fs --max-time 2 --connect-timeout 2 \
-        "https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/Arma3Helper.sh" \
+        "https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/Arma3Helper.sh" \
         2>/dev/null | grep -m1 '^_SCRIPTVER=' | cut -d'"' -f2)
 
     # Record check time only on a successful fetch, so a flaky network
@@ -541,7 +541,7 @@ _install_self() {
 #   and point the user at the installer.
 _update_script() {
     local target="$1"
-    local url="https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/Arma3Helper.sh"
+    local url="https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/Arma3Helper.sh"
 
     if [[ -w "$target" ]]; then
         local tmp="$target.tmp"
@@ -585,7 +585,7 @@ _update_script() {
     echo ""
     echo "This install is in a system location and cannot update itself."
     echo "Reinstall to your user bin instead:"
-    echo "  curl -fsSL https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/install.sh | sh"
+    echo "  curl -fsSL https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/install.sh | sh"
     return 0
 }
 
@@ -3209,7 +3209,7 @@ case "$1" in
     # Check for updates via GitHub (ignore cache — user explicitly asked)
     if command -v curl &>/dev/null; then
         _remote_ver=$(curl -fs --max-time 5 \
-            "https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/Arma3Helper.sh" \
+            "https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/Arma3Helper.sh" \
             2>/dev/null | grep -m1 '^_SCRIPTVER=' | cut -d'"' -f2)
         if [[ -n "$_remote_ver" ]]; then
             if [[ "$_remote_ver" == "$_SCRIPTVER" ]]; then
@@ -3426,7 +3426,7 @@ case "$1" in
     # mktemp avoids leaving an orphaned .tmp file on Ctrl-C
     _tmpconfig="$(mktemp "$USERCONFIG/config.XXXXXX")"
     if curl -fo "$_tmpconfig" \
-        https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/config; then
+        https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/config; then
         mv "$_tmpconfig" "$USERCONFIG/config"
         echo ""
         echo "Config file created at: $USERCONFIG/config"

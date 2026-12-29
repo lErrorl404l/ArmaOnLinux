@@ -326,20 +326,20 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Steam library discovery from `libraryfolders.vdf`.
 - ACRE2 and TFAR pipe fix after Steam Linux Runtime 4 container isolation.
 
-[Unreleased]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.7.1...main
-[2.7.1]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.7.0...v2.7.1
-[2.7.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.6.1...v2.7.0
-[2.6.1]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.6.0...v2.6.1
-[2.6.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.5.1...v2.6.0
-[2.5.1]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.5.0...v2.5.1
-[2.5.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.4.0...v2.5.0
-[2.4.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.3.0...v2.4.0
-[2.3.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.2.1...v2.3.0
-[2.2.1]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.2.0...v2.2.1
-[2.2.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.1.2...v2.2.0
-[2.1.2]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.1.1...v2.1.2
-[2.1.1]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.1.0...v2.1.1
-[2.1.0]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.0.2...v2.1.0
-[2.0.2]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.0.1...v2.0.2
-[2.0.1]: https://github.com/TAG-UK/12ABG-AOL/compare/v2.0.0...v2.0.1
-[2.0.0]: https://github.com/TAG-UK/12ABG-AOL/compare/4261d5a...v2.0.0
+[Unreleased]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.7.1...main
+[2.7.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.7.0...v2.7.1
+[2.7.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.6.1...v2.7.0
+[2.6.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.6.0...v2.6.1
+[2.6.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.5.1...v2.6.0
+[2.5.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.5.0...v2.5.1
+[2.5.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.4.0...v2.5.0
+[2.4.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.3.0...v2.4.0
+[2.3.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.2.1...v2.3.0
+[2.2.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.2.0...v2.2.1
+[2.2.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.1.2...v2.2.0
+[2.1.2]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.1.1...v2.1.2
+[2.1.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.1.0...v2.1.1
+[2.1.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.0.2...v2.1.0
+[2.0.2]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.0.1...v2.0.2
+[2.0.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/4261d5a...v2.0.0

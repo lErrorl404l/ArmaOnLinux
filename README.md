@@ -47,7 +47,7 @@ If you are new to this guide, see **Annex B – Quick Reference Commands** in `a
 Install the script onto your PATH with:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/TAG-UK/12ABG-AOL/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/lErrorl404l/ArmaOnLinux/main/install.sh | sh
 ```
 
 Then run `Arma3Helper help`. From a checkout, run `./Arma3Helper.sh help`, or

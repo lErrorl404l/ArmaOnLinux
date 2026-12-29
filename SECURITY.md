@@ -17,7 +17,7 @@ security problem.
 To report:
 
 1. Open a private report on GitHub:
-   https://github.com/TAG-UK/12ABG-AOL/security/advisories/new
+   https://github.com/lErrorl404l/ArmaOnLinux/security/advisories/new
 2. Include the script version (`./Arma3Helper.sh debug` prints it)
 3. Describe the problem and how to reproduce it
 

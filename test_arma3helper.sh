@@ -447,8 +447,8 @@ mkdir -p "$TS3_ROOT/plugins"
 mkdir -p "$TS3_ROOT/config/plugins"
 
 # Case A: empty plugins -> both missing
-if _check_radio_plugins 2>&1 | grep -q "ACRE2 plugin" &&
-    ! _check_radio_plugins 2>&1 | grep -q "ACRE2 plugin present"; then
+if grep -q "ACRE2 plugin" < <(_check_radio_plugins 2>&1) &&
+    ! grep -q "ACRE2 plugin present" < <(_check_radio_plugins 2>&1); then
     pass "checkdeps reports both plugins missing when absent"
 else
     fail "checkdeps empty-plugins status wrong"
@@ -456,8 +456,8 @@ fi
 
 # Case B: ACRE2 present, TFAR missing
 touch "$TS3_ROOT/plugins/acre2_win64.dll"
-if _check_radio_plugins 2>&1 | grep -q "ACRE2 plugin present" &&
-    ! _check_radio_plugins 2>&1 | grep -q "TFAR plugin present"; then
+if grep -q "ACRE2 plugin present" < <(_check_radio_plugins 2>&1) &&
+    ! grep -q "TFAR plugin present" < <(_check_radio_plugins 2>&1); then
     pass "checkdeps reports ACRE2 present, TFAR missing"
 else
     fail "checkdeps plugin status wrong (ACRE2/TFAR)"
@@ -465,14 +465,14 @@ fi
 
 # Case C: disabled plugin detected
 touch "$TS3_ROOT/config/plugins/TFAR_win64.dll.disabled"
-if _check_radio_plugins 2>&1 | grep -q "Plugin disabled after a crash"; then
+if grep -q "Plugin disabled after a crash" < <(_check_radio_plugins 2>&1); then
     pass "checkdeps reports disabled TFAR plugin"
 else
     fail "checkdeps did not report disabled TFAR plugin"
 fi
 
 # Case D: --enable renames .disabled back to .dll
-if _enable_tfar_plugin 2>&1 | grep -q "Re-enabled: TFAR_win64.dll" &&
+if grep -q "Re-enabled: TFAR_win64.dll" < <(_enable_tfar_plugin 2>&1) &&
     [[ -f "$TS3_ROOT/config/plugins/TFAR_win64.dll" && ! -e "$TS3_ROOT/config/plugins/TFAR_win64.dll.disabled" ]]; then
     pass "tfarmod --enable re-enables disabled plugin"
 else
@@ -485,7 +485,7 @@ WS_MOD="$MOCK_LIB/steamapps/workshop/content/107410/623475154/TeamSpeak 3 Client
 touch "$WS_MOD/TFAR_win64.dll"
 mkdir -p "$WS_MOD/radio-sounds/lr"
 touch "$WS_MOD/radio-sounds/lr/local_start.wav"
-if (HOME="$MOCK_HOME" _install_tfar_plugin) 2>&1 | grep -q "TFAR plugin installed" &&
+if grep -q "TFAR plugin installed" < <(HOME="$MOCK_HOME" _install_tfar_plugin 2>&1) &&
     [[ -f "$TS3_ROOT/plugins/TFAR_win64.dll" ]] &&
     [[ -f "$TS3_ROOT/plugins/radio-sounds/lr/local_start.wav" ]] &&
     [[ -x "$TS3_ROOT/plugins/TFAR_win64.dll" ]]; then
@@ -498,7 +498,7 @@ fi
 # Keep the TS3 plugins folder present but remove the Workshop mod source.
 rm -rf "$MOCK_LIB/steamapps"
 _cf_out="$(HOME="$MOCK_HOME" _install_tfar_plugin 2>&1)"
-if echo "$_cf_out" | grep -q "Could not find the TFAR plugin"; then
+if grep -q "Could not find the TFAR plugin" <<<"$_cf_out"; then
     pass "tfarmod reports clear error when mod missing"
 else
     fail "tfarmod missing-mod error not shown (got: $_cf_out)"
@@ -523,7 +523,7 @@ else
     rm -f "$TS3_ROOT/plugins/TFAR_win64.dll"
     rm -rf "$TS3_ROOT/plugins/radio-sounds"
     _cg_out="$(HOME="$MOCK_HOME" _install_tfar_plugin 2>&1)"
-    if echo "$_cg_out" | grep -q "TFAR plugin installed" &&
+    if grep -q "TFAR plugin installed" <<<"$_cg_out" &&
         [[ -f "$TS3_ROOT/plugins/TFAR_win64.dll" ]] &&
         [[ -f "$TS3_ROOT/plugins/radio-sounds/lr/local_start.wav" ]]; then
         pass "tfarmod extracts the .ts3_plugin (teamspeak subdir) and installs radio-sounds"
@@ -606,7 +606,7 @@ export COMPAT_DATA_PATH="$MOCK_COMPAT"
 
 # Case A: parse ids from the RPT fallback
 _ids="$(_parse_loaded_mods)"
-if echo "$_ids" | grep -q "^751965892$" && echo "$_ids" | grep -q "^450814997$" &&
+if grep -q "^751965892$" <<<"$_ids" && grep -q "^450814997$" <<<"$_ids" &&
     [[ "$(echo "$_ids" | wc -l)" == "2" ]]; then
     pass "parse_loaded_mods extracts Workshop ids from RPT"
 else
@@ -625,8 +625,8 @@ fi
 
 # Case C: installed list excludes the content root and names known mods
 _inst="$(HOME="$MOCK_HOME" _list_installed_mods)"
-if ! echo "$_inst" | grep -q "107410\s" &&
-    echo "$_inst" | grep -q "Advanced Combat Radio Environment 2"; then
+if ! grep -q "107410\s" <<<"$_inst" &&
+    grep -q "Advanced Combat Radio Environment 2" <<<"$_inst"; then
     pass "installed mods list excludes root and names mods"
 else
     fail "installed mods list wrong"
@@ -634,7 +634,7 @@ fi
 
 # Case D: loaded list flags ACRE2 as loaded
 _load="$(HOME="$MOCK_HOME" _list_loaded_mods)"
-if echo "$_load" | grep -q "LOADED.*ACRE2"; then
+if grep -q "LOADED.*ACRE2" <<<"$_load"; then
     pass "loaded mods flags ACRE2"
 else
     fail "loaded mods did not flag ACRE2"
@@ -695,9 +695,9 @@ mkdir -p "$TS3_PLUGINS"
 # Case A: nothing installed -> all three stages fail.
 # The Workshop mod dir and plugin DLL are deliberately absent here.
 _out="$(HOME="$MOCK_HOME" _check_radio_chain "ACRE2" "751965892" "acre2_win*.dll" "" "acremod")"
-if echo "$_out" | grep -q "Workshop mod not downloaded" &&
-    echo "$_out" | grep -q "Mod not in the loaded list" &&
-    echo "$_out" | grep -q "TeamSpeak plugin not installed"; then
+if grep -q "Workshop mod not downloaded" <<<"$_out" &&
+    grep -q "Mod not in the loaded list" <<<"$_out" &&
+    grep -q "TeamSpeak plugin not installed" <<<"$_out"; then
     pass "chain reports all stages when nothing is installed"
 else
     fail "chain all-fail case wrong"
@@ -716,9 +716,9 @@ cat >"$RPT_DIR/Arma3_x64_2026-08-29_00-00-00.rpt" <<'RPT'
 =====================================================================
 RPT
 _out="$(HOME="$MOCK_HOME" _check_radio_chain "ACRE2" "751965892" "acre2_win*.dll" "" "acremod")"
-if echo "$_out" | grep -q "Workshop mod downloaded" &&
-    echo "$_out" | grep -q "Mod loaded in the current game session" &&
-    echo "$_out" | grep -q "TeamSpeak plugin installed"; then
+if grep -q "Workshop mod downloaded" <<<"$_out" &&
+    grep -q "Mod loaded in the current game session" <<<"$_out" &&
+    grep -q "TeamSpeak plugin installed" <<<"$_out"; then
     pass "chain reports all OK when fully installed"
 else
     fail "chain all-ok case wrong (got: $_out)"
@@ -728,7 +728,7 @@ fi
 rm -f "$TS3_PLUGINS/acre2_win64.dll"
 touch "$TS3_PLUGINS/acre2_win64.dll.disabled"
 _out="$(HOME="$MOCK_HOME" _check_radio_chain "ACRE2" "751965892" "acre2_win*.dll" "" "acremod")"
-if echo "$_out" | grep -q "disabled after a crash"; then
+if grep -q "disabled after a crash" <<<"$_out"; then
     pass "chain flags crash-disabled plugin"
 else
     fail "chain disabled-plugin case wrong"
@@ -736,7 +736,7 @@ fi
 
 # Case D: verifyradio runs both chains and summarises
 _out="$(HOME="$MOCK_HOME" _verify_radio)"
-if echo "$_out" | grep -q "ACRE2" && echo "$_out" | grep -q "TFAR"; then
+if grep -q "ACRE2" <<<"$_out" && grep -q "TFAR" <<<"$_out"; then
     pass "verifyradio checks both mods"
 else
     fail "verifyradio missing a mod (got: $_out)"
@@ -765,8 +765,8 @@ mkdir -p "$TS3_PLUGINS/config"
 
 # Case A: no plugins -> both warnings shown
 _out="$(_warn_missing_plugins)"
-if echo "$_out" | grep -q "ACRE2 plugin not installed" &&
-    echo "$_out" | grep -q "TFAR plugin not installed"; then
+if grep -q "ACRE2 plugin not installed" <<<"$_out" &&
+    grep -q "TFAR plugin not installed" <<<"$_out"; then
     pass "launch warns when both plugins missing"
 else
     fail "launch missing-plugins warning wrong"
@@ -775,7 +775,7 @@ fi
 # Case B: plugin present -> no warning
 touch "$TS3_PLUGINS/acre2_win64.dll"
 _out="$(_warn_missing_plugins)"
-if ! echo "$_out" | grep -q "ACRE2 plugin not installed"; then
+if ! grep -q "ACRE2 plugin not installed" <<<"$_out"; then
     pass "launch silent when ACRE2 plugin present"
 else
     fail "launch warned despite ACRE2 present"
@@ -786,7 +786,7 @@ rm -f "$TS3_PLUGINS/acre2_win64.dll"
 mkdir -p "$TS3_PLUGINS/config/plugins"
 touch "$TS3_PLUGINS/config/plugins/acre2_win64.dll.disabled"
 _out="$(_warn_missing_plugins)"
-if echo "$_out" | grep -q "Plugin disabled after a crash"; then
+if grep -q "Plugin disabled after a crash" <<<"$_out"; then
     pass "launch flags crash-disabled plugin"
 else
     fail "launch did not flag disabled plugin"
@@ -1016,8 +1016,8 @@ echo "── 13. Version file path: reads \$COMPAT_DATA_PATH/version ──"
 # ===========================================================================
 # Verify the script reads the correct version file path
 _script_version_path=$(grep -n '_prefix_version_file=\|version_file=' "$HELPER" | head -2)
-if echo "$_script_version_path" | grep -q 'COMPAT_DATA_PATH/version' &&
-    ! echo "$_script_version_path" | grep -q 'COMPAT_DATA_PATH/\.\./version'; then
+if grep -q 'COMPAT_DATA_PATH/version' <<<"$_script_version_path" &&
+    ! grep -q 'COMPAT_DATA_PATH/\.\./version' <<<"$_script_version_path"; then
     pass "Version file path uses \$COMPAT_DATA_PATH/version (not ../version)"
 else
     fail "Version file path still uses wrong ../version path"
@@ -1040,15 +1040,15 @@ ESYNC=true
 FSYNC=true
 EOFCFG
 _output_11=$(HOME="$MOCK_HOME_11" XDG_CONFIG_HOME="$MOCK_HOME_11/.config" "$HELPER" install 2>&1 || true)
-if echo "$_output_11" | grep -q "No Proton executable found" &&
-    echo "$_output_11" | grep -q "Proton-FakeVersion99"; then
+if grep -q "No Proton executable found" <<<"$_output_11" &&
+    grep -q "Proton-FakeVersion99" <<<"$_output_11"; then
     pass "Bad custom version name -> clean error with version shown"
 else
     fail "Bad custom version name -> no error or wrong message"
 fi
 # debug must NOT fail on missing proton (informational command)
 _debug_out=$(HOME="$MOCK_HOME_11" XDG_CONFIG_HOME="$MOCK_HOME_11/.config" "$HELPER" debug 2>&1 || true)
-if ! echo "$_debug_out" | grep -q "No Proton executable found"; then
+if ! grep -q "No Proton executable found" <<<"$_debug_out"; then
     pass "debug still works without Proton (informational command)"
 else
     fail "debug blocked by missing Proton"
@@ -1067,8 +1067,8 @@ ESYNC=true
 FSYNC=true
 EOFCFG
 _output_11b=$(HOME="$MOCK_HOME_11b" XDG_CONFIG_HOME="$MOCK_HOME_11b/.config" "$HELPER" install 2>&1 || true)
-if echo "$_output_11b" | grep -q "No Proton executable found" &&
-    echo "$_output_11b" | grep -q "/tmp/totally_fake_proton"; then
+if grep -q "No Proton executable found" <<<"$_output_11b" &&
+    grep -q "/tmp/totally_fake_proton" <<<"$_output_11b"; then
     pass "Bad absolute path -> clean error with path shown"
 else
     fail "Bad absolute path -> no error or wrong message"
@@ -1092,7 +1092,7 @@ FSYNC=true
 EOFCFG
 # The script should NOT show "Proton version mismatch" when custom version is set
 _output_12=$(HOME="$MOCK_HOME_12" XDG_CONFIG_HOME="$MOCK_HOME_12/.config" "$HELPER" debug 2>&1 || true)
-if ! echo "$_output_12" | grep -q "Proton version mismatch"; then
+if ! grep -q "Proton version mismatch" <<<"$_output_12"; then
     pass "PROTON_CUSTOM_VERSION set -> no false mismatch warning"
 else
     fail "PROTON_CUSTOM_VERSION set -> still shows mismatch warning"
@@ -1121,14 +1121,14 @@ mkdir -p "$MOCK_HOME_16/.steam/steam/steamapps/compatdata/107410"
 # Answer 'n' to the wizard and 'n' to the TS3 offer; the wizard prompt
 # must appear before the launch warnings.
 _output_16=$(printf 'n\nn\n' | HOME="$MOCK_HOME_16" XDG_CONFIG_HOME="$MOCK_HOME_16/.config" "$HELPER" 2>&1 || true)
-if echo "$_output_16" | grep -q "Welcome to Arma3Helper!"; then
+if grep -q "Welcome to Arma3Helper!" <<<"$_output_16"; then
     pass "fresh machine with no Proton still shows the setup wizard"
 else
     fail "wizard suppressed when no Proton is installed"
 fi
 # The guard message must not claim a specific version was searched for.
 _output_16b=$(HOME="$MOCK_HOME_16" XDG_CONFIG_HOME="$MOCK_HOME_16/.config" "$HELPER" install 2>&1 || true)
-if echo "$_output_16b" | grep -q "No Proton version was found on this system"; then
+if grep -q "No Proton version was found on this system" <<<"$_output_16b"; then
     pass "guard reports no Proton without fabricating a version"
 else
     fail "guard fabricated a Proton version"
@@ -1148,7 +1148,7 @@ printf 'PROTON_OFFICIAL_VERSION="unclosed\n' >"$MOCK_HOME_17/.config/arma3helper
 
 # Answer 'y' to reset with a clean template
 _output_17=$(printf 'y\n' | HOME="$MOCK_HOME_17" XDG_CONFIG_HOME="$MOCK_HOME_17/.config" "$HELPER" help 2>&1 || true)
-if echo "$_output_17" | grep -q "syntax error" &&
+if grep -q "syntax error" <<<"$_output_17" &&
     bash -n "$MOCK_HOME_17/.config/arma3helper/config" 2>/dev/null; then
     pass "corrupt config offers recovery and resets cleanly"
 else
@@ -1251,7 +1251,7 @@ eval "$_plugin_fn"
 
 SI_DIR="$TMPDIR_TEST/bin"
 _si_out="$(_install_self "$SI_DIR" "$HELPER" 2>&1)"
-if echo "$_si_out" | grep -q "Installed" &&
+if grep -q "Installed" <<<"$_si_out" &&
     [[ -x "$SI_DIR/Arma3Helper" ]] &&
     grep -q '^_SCRIPTVER=' "$SI_DIR/Arma3Helper"; then
     pass "installself installs an executable copy"
@@ -1260,7 +1260,7 @@ else
 fi
 
 _si_out="$(_install_self "$SI_DIR" "$SI_DIR/Arma3Helper" 2>&1)"
-if echo "$_si_out" | grep -q "already installed"; then
+if grep -q "already installed" <<<"$_si_out"; then
     pass "installself is idempotent when already installed"
 else
     fail "installself not idempotent (got: $_si_out)"
@@ -1287,11 +1287,12 @@ for _fn in _help_short _help_detail _help_all _help; do
 done
 export USERCONFIG="$TMPDIR_TEST/userconfig"
 
+_help_out="$(_help_short)"
 _missing=""
 for _c in install installself createconfig winetricks winecfg checkdeps \
     listmods verifyradio acrecheck acremod tfarmod listproton debug update \
     prefix syncprofiles bindhost unbindhost help; do
-    _help_short | grep -q -- "$_c" || _missing="$_missing $_c"
+    grep -q -- "$_c" <<<"$_help_out" || _missing="$_missing $_c"
 done
 if [[ -z "$_missing" ]]; then
     pass "help lists every command"
@@ -1299,7 +1300,7 @@ else
     fail "help missing commands:$_missing"
 fi
 
-if _help_detail tfarmod | grep -q -- "--enable"; then
+if grep -q -- "--enable" <<<"$(_help_detail tfarmod)"; then
     pass "help <command> shows detail"
 else
     fail "help tfarmod detail missing --enable"
@@ -1311,7 +1312,7 @@ else
     pass "help <unknown> returns non-zero"
 fi
 
-if _help all | grep -q "Arma3Helper update"; then
+if grep -q "Arma3Helper update" <<<"$(_help all)"; then
     pass "help all prints full detail"
 else
     fail "help all missing detail"
@@ -1379,7 +1380,7 @@ UPD_HOME2="$TMPDIR_TEST/upd-home2"
 UPD_CWD="$TMPDIR_TEST/upd-cwd"
 mkdir -p "$UPD_HOME2" "$UPD_CWD"
 out="$(cd "$UPD_CWD" && PATH="$UPD_BIN:$PATH" HOME="$UPD_HOME2" _update_script "$UPD_RO/Arma3Helper" 2>&1)"
-if echo "$out" | grep -q "install.sh" && [ ! -e "$UPD_CWD/Arma3Helper.sh" ]; then
+if grep -q "install.sh" <<<"$out" && [ ! -e "$UPD_CWD/Arma3Helper.sh" ]; then
     pass "update points at the installer and writes nothing to the working directory"
 else
     fail "update wrote into the working directory (got: $out)"

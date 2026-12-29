@@ -7,6 +7,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.7.2] - 2026-12-29
+
+### Changed
+
+- Repointed repository links and branding to `lErrorl404l/ArmaOnLinux` after
+  the repository move.
+
 ## [2.7.1] - 2026-09-29
 
 ### Fixed
@@ -326,7 +333,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Steam library discovery from `libraryfolders.vdf`.
 - ACRE2 and TFAR pipe fix after Steam Linux Runtime 4 container isolation.
 
-[Unreleased]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.7.1...main
+[Unreleased]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.7.2...main
+[2.7.2]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.6.1...v2.7.0
 [2.6.1]: https://github.com/lErrorl404l/ArmaOnLinux/compare/v2.6.0...v2.6.1
